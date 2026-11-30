@@ -329,6 +329,12 @@
       mImg.classList.add(dir > 0 ? "is-next" : "is-prev");
     }
     $$("button", mThumbs).forEach(function (b, j) { b.setAttribute("aria-current", String(j === gi)); });
+    /* Держим активную миниатюру в поле зрения: в проекте с 28 фото
+       полоса иначе уезжает и непонятно, какой кадр открыт. */
+    var active = mThumbs.children[gi];
+    if (modal.open && active && active.scrollIntoView) {
+      active.scrollIntoView({ block: "nearest", inline: "center", behavior: "auto" });
+    }
   }
   function openProject(p) {
     lastFocus = document.activeElement;
@@ -343,8 +349,9 @@
     $("#modal-solution").textContent = p.solution;
     mImg.alt = p.title;
     clear(mThumbs);
+    mThumbs.scrollLeft = 0;
     gal.forEach(function (src, i) {
-      mThumbs.appendChild(el("button", { type: "button", "aria-label": "Фото " + (i + 1), onclick: function () { showImg(i, i === gi ? 0 : (i > gi ? 1 : -1)); } }, [el("img", { src: safeSrc(src), alt: "" })]));
+      mThumbs.appendChild(el("button", { type: "button", "aria-label": "Фото " + (i + 1), onclick: function () { showImg(i, i === gi ? 0 : (i > gi ? 1 : -1)); } }, [el("img", { src: safeSrc(src), alt: "", loading: "lazy", decoding: "async" })]));
     });
     $$(".modal__nav").forEach(function (b) { b.hidden = gal.length < 2; });
     mThumbs.hidden = gal.length < 2;
@@ -382,6 +389,30 @@
         showImg(gi + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
       }, { passive: true });
     }
+  }
+
+  /* ---------- Видео «Реализованные проекты» ---------- */
+  var vModal = $("#video-modal"), vOpen = $("#open-clinic-videos"), vLastFocus = null;
+  function closeVideoModal() {
+    if (vModal && vModal.open) { vModal.close ? vModal.close() : vModal.removeAttribute("open"); }
+  }
+  if (vModal && vOpen) {
+    vOpen.addEventListener("click", function () {
+      vLastFocus = document.activeElement;
+      if (typeof vModal.showModal === "function") vModal.showModal(); else vModal.setAttribute("open", "");
+    });
+    vModal.addEventListener("click", function (e) { if (e.target === vModal) closeVideoModal(); });
+    $$("[data-vclose]", vModal).forEach(function (b) { b.addEventListener("click", closeVideoModal); });
+    vModal.addEventListener("close", function () {
+      $$("video", vModal).forEach(function (v) { v.pause(); });
+      if (vLastFocus) vLastFocus.focus();
+    });
+    /* В окне три плеера — одновременно играет только один. */
+    $$("video", vModal).forEach(function (v) {
+      v.addEventListener("play", function () {
+        $$("video", vModal).forEach(function (other) { if (other !== v) other.pause(); });
+      });
+    });
   }
 
   /* ---------- До / после ---------- */

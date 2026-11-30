@@ -43,6 +43,11 @@
         "Отдельный санузел с душевой"
       ],
       ideas: ["Оливково-зелёные стены", "Французская ёлка", "Горчичный велюр", "Латунные светильники", "Скрытая подсветка по потолку"]
+    },
+    /* Стиль добавлен под проект стоматологии. Остальные поля заполним,
+       если стиль снова появится отдельным блоком на сайте. */
+    "medical-modern": {
+      name: "Современный медицинский"
     }
   };
 
@@ -63,6 +68,72 @@
      Первое фото в images становится обложкой.
      area, term и city можно оставить "—", если данных пока нет. */
   var PROJECTS = [
+    {
+      id: "dental-clinic",
+      title: "Стоматологическая клиника",
+      kind: "Реализация",
+      style: "medical-modern",
+      city: "—",
+      area: "—",
+      term: "—",
+      images: [
+        "assets/img/projects/dental-01.jpg",
+        "assets/img/projects/dental-03.jpg",
+        "assets/img/projects/dental-04.jpg",
+        "assets/img/projects/dental-05.jpg",
+        "assets/img/projects/dental-06.jpg",
+        "assets/img/projects/dental-07.jpg",
+        "assets/img/projects/dental-08.jpg",
+        "assets/img/projects/dental-09.jpg",
+        "assets/img/projects/dental-10.jpg",
+        "assets/img/projects/dental-11.jpg",
+        "assets/img/projects/dental-12.jpg",
+        "assets/img/projects/dental-14.jpg",
+        "assets/img/projects/dental-15.jpg",
+        "assets/img/projects/dental-16.jpg",
+        "assets/img/projects/dental-17.jpg",
+        "assets/img/projects/dental-18.jpg",
+        "assets/img/projects/dental-19.jpg",
+        "assets/img/projects/dental-20.jpg",
+        "assets/img/projects/dental-21.jpg",
+        "assets/img/projects/dental-22.jpg",
+        "assets/img/projects/dental-23.jpg",
+        "assets/img/projects/dental-24.jpg",
+        "assets/img/projects/dental-25.jpg",
+        "assets/img/projects/dental-26.jpg",
+        "assets/img/projects/dental-27.jpg",
+        "assets/img/projects/dental-28.jpg",
+        "assets/img/projects/dental-before-intro.jpg",
+        "assets/img/projects/dental-before-01.jpg",
+        "assets/img/projects/dental-before-02.jpg",
+        "assets/img/projects/dental-before-03.jpg",
+        "assets/img/projects/dental-before-04.jpg",
+        "assets/img/projects/dental-before-05.jpg",
+        "assets/img/projects/dental-before-06.jpg",
+        "assets/img/projects/dental-before-07.jpg",
+        "assets/img/projects/dental-before-08.jpg",
+        "assets/img/projects/dental-before-09.jpg",
+        "assets/img/projects/dental-3d-intro.jpg",
+        "assets/img/projects/dental-3d-01.jpg",
+        "assets/img/projects/dental-3d-02.jpg",
+        "assets/img/projects/dental-3d-03.jpg",
+        "assets/img/projects/dental-3d-04.jpg",
+        "assets/img/projects/dental-3d-05.jpg",
+        "assets/img/projects/dental-3d-06.jpg",
+        "assets/img/projects/dental-3d-07.jpg",
+        "assets/img/projects/dental-3d-08.jpg",
+        "assets/img/projects/dental-3d-09.jpg",
+        "assets/img/projects/dental-3d-10.jpg",
+        "assets/img/projects/dental-3d-11.jpg",
+        "assets/img/projects/dental-3d-12.jpg",
+        "assets/img/projects/dental-3d-13.jpg",
+        "assets/img/projects/dental-3d-14.jpg",
+        "assets/img/projects/dental-3d-15.jpg",
+        "assets/img/projects/dental-3d-16.jpg"
+      ],
+      task: "Оформить интерьер стоматологической клиники так, чтобы зона ожидания, ресепшен, коридоры и кабинеты читались как одно спокойное пространство.",
+      solution: "Белые стены и светлый деревянный шпон, зелень в напольных кашпо и подвесная инсталляция-кольцо над зоной ожидания. Мягкая подсветка, стеклянные перегородки, спокойная палитра и жёлтый акцент в мебели."
+    },
     {
       id: "cafe-cloud-light",
       title: "Кофейня с облачным светом",

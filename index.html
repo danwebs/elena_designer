@@ -410,7 +410,7 @@
   </section>
 
   <!-- 5. Как проходит работа -->
-  <section class="section" id="process">
+  <section class="section section--alt" id="process">
     <div class="container">
       <span class="kicker">Процесс</span>
       <h2 class="h2">Как это выглядит <em>вживую</em></h2>
@@ -431,6 +431,26 @@
           <figcaption>Печатные материалы: что заказчик получает на руки</figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <!-- 5a. Реализованные проекты: видео -->
+  <section class="section" id="videos">
+    <div class="container">
+      <span class="kicker">Видео</span>
+      <h2 class="h2">Реализованные проекты</h2>
+      <p class="lead">Три коротких ролика с объекта — как интерьер выглядит после реализации.</p>
+      <button class="case-card reveal" type="button" id="open-clinic-videos" aria-haspopup="dialog" aria-controls="video-modal">
+        <span class="case-card__media">
+          <img src="assets/img/clinic-2.jpg" alt="Зона ожидания стоматологической клиники" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="case-card__play" aria-hidden="true"></span>
+        </span>
+        <span class="case-card__body">
+          <span class="case-card__title">Стоматология</span>
+          <span class="case-card__meta">3 видео · 2 минуты</span>
+          <span class="case-card__cta">Смотреть <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
     </div>
   </section>
 
@@ -471,6 +491,41 @@
     </div>
   </dialog>
 
+  <!-- Окно с видео стоматологии -->
+  <dialog class="modal video-modal" id="video-modal" aria-labelledby="video-modal-title">
+    <button class="modal__close" type="button" data-vclose aria-label="Закрыть">×</button>
+    <div class="video-modal__in">
+      <div class="video-modal__head">
+        <span class="kicker">Реализованные проекты</span>
+        <h3 id="video-modal-title">Стоматология</h3>
+        <p>Три коротких видео с объекта.</p>
+      </div>
+      <div class="video-modal__grid">
+        <figure class="video-item">
+          <video controls preload="none" playsinline poster="assets/img/clinic-1.jpg" width="720" height="1280" aria-label="Видео 1: обзор стоматологической клиники">
+            <source src="assets/video/clinic-1.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+          </video>
+          <figcaption>Видео 1 · 0:38</figcaption>
+        </figure>
+        <figure class="video-item">
+          <video controls preload="none" playsinline poster="assets/img/clinic-2.jpg" width="720" height="1280" aria-label="Видео 2: зона ожидания клиники">
+            <source src="assets/video/clinic-2.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+          </video>
+          <figcaption>Видео 2 · 0:51</figcaption>
+        </figure>
+        <figure class="video-item">
+          <video controls preload="none" playsinline poster="assets/img/clinic-3.jpg" width="720" height="1280" aria-label="Видео 3: детали интерьера клиники">
+            <source src="assets/video/clinic-3.mp4" type="video/mp4">
+            Ваш браузер не поддерживает видео.
+          </video>
+          <figcaption>Видео 3 · 0:35</figcaption>
+        </figure>
+      </div>
+    </div>
+  </dialog>
+
   <!-- 7. До / после -->
   <section class="section" id="compare">
     <div class="container compare-wrap">
@@ -499,6 +554,7 @@
       <!-- Отзывы клиентов; опубликованы с согласия авторов. -->
       <div class="slider">
         <div class="slider__track" id="reviews-track" tabindex="0" role="region" aria-label="Отзывы клиентов">
+          <article class="review"><span class="review__q" aria-hidden="true">“</span><p>Хочу оставить отзыв о нашей Елене. Мы обращались к ней уже дважды: сначала Елена разрабатывала дизайн-проект детской спальни в нашем доме, а позже доверили ей дизайн-проект стоматологической клиники. И оба раза остались очень довольны результатом! Елена — настоящий профессионал своего дела. У неё прекрасное чувство стиля, вкуса и современных тенденций. Она умеет не просто красиво оформить пространство, а продумать всё до мелочей, чтобы было и эстетично, и функционально. Отдельно хочу отметить, насколько удобно с ней работать. Весь проект предоставляется в электронном виде, а также в красивом цветном печатном варианте, где всё подробно расписано и визуализировано. Елена всегда открыта к пожеланиям, спокойно относится к изменениям, учитывает наши идеи и при этом предлагает свои интересные решения. Помогает с подбором мебели, текстиля, освещения, материалов, подсказывает, где всё можно приобрести, предлагает альтернативы. И что для меня не менее важно — Елена очень приятный, позитивный и отзывчивый человек. Всегда на связи, готова подсказать, помочь и ответить на любые вопросы. Когда специалист настолько хорошо знает своё дело и при этом с ним легко и комфортно общаться, это действительно большая ценность! Елена, спасибо тебе за красоту, профессионализм и лёгкость в работе! С удовольствием обращаемся к тебе снова и, конечно, рекомендуем от души!</p><b>Алсу Х</b><small>Стоматологическая клиника, Туймазы</small></article>
           <article class="review"><span class="review__q" aria-hidden="true">“</span><p>Я и не представляла, что одним днём, с выездом по магазинам, можно подобрать всё необходимое — плитку в санузлы, полы, обои. Получилось очень удобно и продуктивно. Сразу всё закупили и оформили доставку. Строители быстро принялись к чистовой отделке. Благодарю Елену за профессионализм!</p><b>Вероника Х</b><small>Квартира 55,6 м², Московская область, г. Апрелевка</small></article>
           <article class="review"><span class="review__q" aria-hidden="true">“</span><p>По рекомендации родственников, которые обращались к дизайнеру Елене Габдрафиковой, также пригласили её сделать дизайн-проект для нашего дома. Дом покупали, не строили сами, поэтому были претензии к планировке, да и время подошло сделать ремонт. Дом около 120 кв. м, Елена настолько логично, удобно и рационально предложила переделать пространство, учла все наши пожелания, что спустя несколько лет продолжаем любоваться интерьером. Поэтому, когда сын купил квартиру, не раздумывая снова обратились к ней. Елена ещё раз подтвердила свой высокий профессионализм и безупречный вкус. Она сотрудничает с производителями мебели, которые могут воплотить любую идею. Причём учла соотношение цены и качества, предложила оптимальные варианты при подборе материалов. Квартира в 60 кв. м получается очень стильной, уютной и удобной, в которой будет комфортно молодой семье. Работы проведены в городе Туймазы.</p><b>Гузель Д</b><small>Квартира 60 м² и дом 120 м², Туймазы</small></article>
           <article class="review"><span class="review__q" aria-hidden="true">“</span><p>Дорогая Елена! Спасибо большое за прекрасную работу! Вживую всё выглядит очень красиво и гармонично. Мебель подобрана со вкусом, каждая деталь на своём месте. Видно, что у вас прекрасное чувство стиля и настоящий талант создавать красоту. Очень приятно, когда результат превосходит ожидания!</p><b>Гульнара Ш</b><small>Туймазы</small></article>
